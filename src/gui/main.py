@@ -1,20 +1,34 @@
 
-from tkinter import *
-from gui.component.button import button_init
-from gui.component.title import title_main
+from gui.Pantallas.Pantalla_1 import Create_window_init
+from gui.Pantallas.Pantalla_2 import Create_Window_Record
 import tkinter as tk
-import numpy as np
+
+open_frame = None
 
 def Window():
-   
+    global open_frame
     root = tk.Tk()
+   
     root.update_idletasks()
     ancho = root.winfo_screenwidth()
     alto = root.winfo_screenheight()
     root.geometry(f"{ancho-1}x{alto-1}+0+0")
-    title_main(root,tk)
-    button_init(root,tk)
 
+    def view_init():
+        global open_frame
+        if open_frame is not None:
+            open_frame.destroy()
+        open_frame = Create_window_init(root, tk, View_record)
+        open_frame.pack(fill="both", expand=True)
+
+    def View_record():
+        global open_frame
+        if open_frame is not None:
+            open_frame.destroy()
+        open_frame = Create_Window_Record(root, tk, view_init)
+        open_frame.pack(fill="both", expand=True)
+
+    view_init()
     root.mainloop()
 
 
