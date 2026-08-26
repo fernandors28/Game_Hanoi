@@ -1,10 +1,10 @@
 import tkinter as tk
-def button_init(frame, fc):
+def button_init(frame, fc1, fc2):
     frame_Button = tk.Frame(frame)
     frame_Button.pack(side="bottom", pady=20)
-    button_start = tk.Button(frame_Button, text="Start", font=("Arial", 16), command=lambda: print("Button clicked!"))
+    button_start = tk.Button(frame_Button, text="Start", font=("Arial", 16), command=fc2)
     button_start.pack(side="left",)
-    button_historial = tk.Button(frame_Button, text="historial de victorias", font=("Arial", 16), command=fc)
+    button_historial = tk.Button(frame_Button, text="historial de victorias", font=("Arial", 16), command=fc1)
     button_historial.pack(side="left")
     return frame
 

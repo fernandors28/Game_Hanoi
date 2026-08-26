@@ -11,4 +11,5 @@ def title_record(frame,tk):
 
 def title_dificulty(frame,tk):
     Label = tk.Label(frame, text="Seleccione la dificultad")
-    Label(pady=20)
+    Label.pack(pady=20)
+    return frame
